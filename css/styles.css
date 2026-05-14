@@ -177,15 +177,15 @@ h1, h2, h3, h4, h5 {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center top;
+  background-position: center center;
 }
 .hero-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(44,44,44,0.70) 0%, rgba(44,44,44,0.40) 55%, rgba(78,205,196,0.12) 100%);
+  background: linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.75) 40%, rgba(10,10,10,0.45) 70%, rgba(10,10,10,0.30) 100%);
 }
-.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-content { position: relative; z-index: 1; max-width: 520px; }
 .hero-eyebrow {
   font-size: 11px;
   font-weight: 500;
@@ -734,6 +734,7 @@ h1, h2, h3, h4, h5 {
 .stagger-4 { transition-delay: 0.4s; }
 
 /* RESPONSIVE */
+/* ── 900 px ── */
 @media (max-width: 900px) {
   .nav-links {
     position: fixed;
@@ -761,32 +762,207 @@ h1, h2, h3, h4, h5 {
   .about-image-accent { display: none; }
   .about-badge { left: 16px; }
 }
+
+/* ── 768 px ── */
 @media (max-width: 768px) {
-  .section { padding: 65px 0; }
-  .section-title { font-size: 34px; }
-  .about-inner { grid-template-columns: 1fr; gap: 50px; }
-  .about-image-main { height: 420px; }
+  .section { padding: 60px 0; }
+  .section-title { font-size: 32px; }
+  .section-subtitle { font-size: 14px; }
+
+  /* Hero */
+  .hero-content { max-width: 100%; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 2px; gap: 8px; flex-wrap: wrap; }
+  .hero-eyebrow::before { width: 24px; }
+  .hero-subtitle { font-size: 15px; margin-bottom: 32px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* About */
+  .about-inner { grid-template-columns: 1fr; gap: 44px; }
+  .about-image-main { height: 360px; }
+  .about-badge { display: none; }
+  .about-title { font-size: 32px; }
+
+  /* Services grid */
   .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-card { aspect-ratio: 4/3; }
+  .service-card { aspect-ratio: 1/1; }
+
+  /* Stats */
+  .stat-item { padding: 40px 16px; }
+  .stat-number { font-size: 50px; }
+  .stat-label { font-size: 10px; letter-spacing: 1.5px; }
+
+  /* Features */
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-item { padding: 36px 20px; }
+
+  /* Testimonials */
+  .testimonial-quote { font-size: 20px; }
+
+  /* Blog */
   .blog-grid { grid-template-columns: 1fr; }
+  .blog-card-title { font-size: 19px; }
+
+  /* Team */
   .team-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Values */
+  .values-grid { grid-template-columns: 1fr; }
+
+  /* CTA */
+  .cta-title { font-size: 32px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+
+  /* Contact */
   .contact-inner { grid-template-columns: 1fr; }
-  .contact-form-wrap { padding: 30px 24px; }
+  .contact-form-wrap { padding: 28px 20px; }
   .form-row { grid-template-columns: 1fr; }
+  /* iOS zoom prevention — keep at least 16px */
+  .form-input, .form-select, .form-textarea { font-size: 16px; }
+
+  /* Service detail */
   .service-detail { grid-template-columns: 1fr; direction: ltr !important; }
   .service-detail:nth-child(even) > * { direction: ltr; }
-  .service-detail-content { padding: 44px 24px; }
+  .service-detail-image { height: 280px; }
+  .service-detail-image img { height: 100%; }
+  .service-detail-content { padding: 40px 20px; }
+  .service-num { font-size: 60px; }
+  .service-detail-title { font-size: 28px; }
+
+  /* Blog page */
   .blog-page-layout { grid-template-columns: 1fr; }
   .blog-post-card { grid-template-columns: 1fr; }
-  .footer-top { grid-template-columns: 1fr; }
-  .hero-actions { flex-direction: column; align-items: flex-start; }
-  .values-grid { grid-template-columns: 1fr; }
+  .blog-post-img { min-height: 200px; max-height: 220px; }
+  .blog-post-body { padding: 24px; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+
+  /* Page hero */
+  .page-hero { padding: 120px 0 55px; }
+  .page-hero h1 { font-size: 38px; }
+
+  /* Map */
+  .map-wrap { height: 340px; }
+  .map-nav-btn { font-size: 12px; padding: 11px 16px; }
+  .map-nav-btn svg { width: 18px; height: 18px; }
 }
+
+/* ── 520 px ── */
 @media (max-width: 520px) {
+  .container { padding: 0 16px; }
+  .section { padding: 52px 0; }
+  .section-title { font-size: 28px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 2px; }
+
+  /* Hero */
+  .hero-eyebrow { font-size: 8px; letter-spacing: 1.5px; }
+  .hero-eyebrow::before { width: 18px; }
+  .hero h1 { font-size: 38px; }
+  .hero-subtitle { font-size: 14px; }
+  .btn { padding: 13px 22px; font-size: 11px; letter-spacing: 1.5px; }
+
+  /* About */
+  .about-image-main { height: 280px; }
+  .about-title { font-size: 26px; }
+  .about-text { font-size: 14px; }
+  .about-feature-text span { font-size: 12px; }
+
+  /* Services grid */
   .services-grid { grid-template-columns: 1fr; }
-  .team-grid { grid-template-columns: 1fr; }
-  .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+  .service-card { aspect-ratio: 4/3; }
+  .service-card-title { font-size: 22px; }
+
+  /* Stats */
+  .stat-item { padding: 32px 10px; }
+  .stat-number { font-size: 44px; }
+  .stat-label { font-size: 9px; letter-spacing: 1px; }
+
+  /* Features */
   .features-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; border-radius: 14px; }
+  .feature-item { padding: 32px 20px; }
+  .feature-title { font-size: 20px; }
+  .feature-desc { font-size: 13px; }
+
+  /* Marquee */
+  .marquee-item { font-size: 9px; padding: 0 18px; }
+
+  /* Testimonials */
+  .testimonial-quote { font-size: 17px; }
+  .testimonial-quote::before { font-size: 44px; vertical-align: -18px; }
+
+  /* Blog home */
+  .blog-card-body { padding: 20px; }
+  .blog-card-title { font-size: 17px; }
+  .blog-card-excerpt { font-size: 12px; -webkit-line-clamp: 2; }
+
+  /* Team */
+  .team-grid { grid-template-columns: 1fr; }
+  .team-card-name { font-size: 20px; }
+  .team-card-bio { font-size: 12px; }
+
+  /* Values */
+  .value-item { padding: 26px 16px; }
+  .value-number { font-size: 40px; }
+  .value-title { font-size: 18px; }
+  .value-text { font-size: 12px; }
+
+  /* CTA */
+  .cta-title { font-size: 26px; }
+  .cta-text { font-size: 13px; }
+  .cta-buttons { gap: 10px; }
+
+  /* Instagram */
+  .instagram-section { padding: 52px 0 0; }
+  .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Footer */
+  .footer-top { padding: 48px 0 30px; gap: 30px; }
+  .footer-logo { height: 38px; }
+  .footer-tagline { font-size: 12px; }
+  .footer-col-title { font-size: 9px; margin-bottom: 16px; }
+  .footer-links a { font-size: 12px; }
+  .footer-contact-text { font-size: 12px; }
+  .footer-bottom { font-size: 11px; padding: 16px 0; }
+
+  /* Page hero */
+  .page-hero { padding: 110px 0 48px; }
+  .page-hero h1 { font-size: 30px; }
+  .page-hero-subtitle { font-size: 13px; }
+
+  /* Service detail */
+  .service-detail-content { padding: 32px 16px; }
+  .service-num { font-size: 50px; }
+  .service-detail-title { font-size: 24px; }
+  .service-detail-text { font-size: 13px; }
+  .service-tags { gap: 8px; }
+  .service-tag { font-size: 10px; padding: 5px 11px; }
+
+  /* Contact */
+  .contact-form-wrap { padding: 24px 16px; }
+  .form-title { font-size: 22px; }
+  .form-subtitle { font-size: 12px; margin-bottom: 20px; }
+
+  /* Map */
+  .map-wrap { height: 280px; }
+  .map-nav-buttons { gap: 8px; }
+  .map-nav-btn { padding: 10px 12px; gap: 7px; }
+
+  /* Blog page */
+  .blog-post-body { padding: 20px 16px; }
+  .sidebar-widget { padding: 20px 16px; }
+
+  /* WhatsApp */
+  .whatsapp-float { bottom: 20px; right: 16px; width: 50px; height: 50px; border-radius: 13px; }
+  .whatsapp-float svg { width: 26px; height: 26px; }
+}
+
+/* ── iOS safe area (notch / home indicator) ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .whatsapp-float {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .footer-bottom {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
 }
